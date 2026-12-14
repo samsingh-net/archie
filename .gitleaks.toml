@@ -1,0 +1,21 @@
+# The tests feed key-shaped strings to the redaction rules on purpose.
+# Each made-up value is listed here by name. No folder is exempt, so a real
+# key pasted into a test is still reported.
+title = "archie"
+
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "made-up inputs for the redaction and guard tests"
+regexTarget = "line"
+regexes = [
+  '''ghp_a1B2c3D4e5F6g7H8i9J0k1L2m3N4o5P6q7R8''',
+  '''AKIAABCDEFGHIJKLMNOP''',
+  '''sk_test_abc123def456''',
+  '''BEGIN RSA PRIVATE KEY-----" \*''',
+  '''PASSWD=hunt3r''',
+  '''session-token=abcd1234efgh''',
+  '''ZEBRA-QUOKKA-MARMALADE-9931''',
+  '''ABCDEF0123456789''',
+]

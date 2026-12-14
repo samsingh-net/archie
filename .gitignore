@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.venv/
+logs/
+.env
+.env.*
+*.local.json
+*.pem
+*.key
+*.sqlite
+*.db
+.oss-export

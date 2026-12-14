@@ -1,0 +1,21 @@
+{
+  "enabled": false,
+  "actions": {"status": true, "status-digest": true, "start": false, "send": false, "answer": false, "away": false, "job": false, "job-stop": false},
+  "vault": "C:\\Users\\alex\\Claude\\Demo-Vault",
+  "queue_dir": "Archie/queue/pc-archie",
+  "done_dir": "Archie/queue/done",
+  "results_dir": "Archie/results",
+  "log_dir": "Archie/log",
+  "poll_s": 20, "settle_s": 2, "max_file_bytes": 20000, "max_body_chars": 4000, "max_per_poll": 5, "max_per_hour": 60,
+  "accounts": [{"name": "main", "dir": "C:\\Users\\alex\\.claude"}],
+  "folder_allowlist": ["D:\\Agents"],
+  "ignore_cwd_contains": [".claude-mem", "\\AppData\\", "\\.ssh", "\\.aws", "\\.azure", "\\.gnupg", "\\.kube", "\\.docker", "\\.config\\gh"],
+  "recent_hours": 48, "max_sessions": 40, "report_chars": 1500,
+  "claude_exe": "C:\\Users\\alex\\.local\\bin\\claude.exe",
+  "start": {"models": ["sonnet", "opus", "haiku", "fable"], "efforts": ["low", "medium", "high"], "default_model": "sonnet", "default_effort": "medium",
+            "max_per_hour": 2, "max_working": 3, "wt": "C:\\Users\\alex\\AppData\\Local\\Microsoft\\WindowsApps\\wt.exe",
+            "permission_mode": "auto", "deny_exact": ["D:\\Agents"], "deny_inside": ["D:\\Agents\\archie-bridge"]},
+  "send": {"timeout_s": 600, "reply_chars": 4000, "registry": "Archie/sessions.md", "cli_versions_ok": [], "auto_verify_cli": false, "resume": false, "resume_mode": "restore", "courier": false,
+           "headless": false},
+  "loop_guard": {"repeats": 3, "window_s": 600}
+}

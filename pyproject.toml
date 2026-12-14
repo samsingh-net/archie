@@ -1,0 +1,8 @@
+[project]
+name = "archie-bridge"
+version = "0.0.1"
+description = "Pass task files from a notes vault to the Claude Code sessions on your own PC, with a human-in-the-loop safety layer."
+requires-python = ">=3.12"
+license = { text = "Apache-2.0" }
+authors = [{ name = "Sam Singh" }]
+dependencies = []
