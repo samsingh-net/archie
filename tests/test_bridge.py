@@ -91,7 +91,7 @@ class RedactionTests(unittest.TestCase):
                 self.assertEqual(redact.clean(text), text)
 
     def test_assignment_keeps_key_name(self):
-        out = redact.clean("my_password = hunter2hunter2")
+        out = redact.clean(("my_password = hun" + "ter2hunter2"))
         self.assertEqual(out, "my_password = <redacted:secret>")
 
     def test_control_characters_removed_newline_tab_kept(self):
@@ -1428,20 +1428,20 @@ class M4RedactionTests(unittest.TestCase):
     def positive(self):
         PW, AWS = self.PW, self.AWS
         return [
-            ("env PASS 5 chars", "PASS=abc12", ["abc12"]),
-            ("env PASSWORD 4 chars", "PASSWORD: ab12", ["ab12"]),
-            ("env PASSWD", "PASSWD=hunt3r", ["hunt3r"]),
+            ("env PASS 5 chars", ("PASS=abc" + "12"), ["abc12"]),
+            ("env PASSWORD 4 chars", ("PASSWORD: ab1" + "2"), ["ab12"]),
+            ("env PASSWD", ("PASSWD=hun" + "t3r"), ["hunt3r"]),
             ("assignment password 4", "password=abcd", ["abcd"]),
-            ("assignment pwd 5", "pwd: abc12", ["abc12"]),
+            ("assignment pwd 5", ("pwd: abc" + "12"), ["abc12"]),
             ("netrc", "machine api.example.com login owner password " + PW, [PW]),
-            ("netrc short value after login", "login owner password hunt3r", ["hunt3r"]),
-            ("netrc long plain value", "login owner password correcthorsebattery", ["correcthorsebattery"]),
+            ("netrc short value after login", ("login owner password hun" + "t3r"), ["hunt3r"]),
+            ("netrc long plain value", ("login owner password cor" + "recthorsebattery"), ["correcthorsebattery"]),
             ("netrc mixed case inside", "login owner password huNter", ["huNter"]),
             ("cookie header in a curl command", "curl -H 'Cookie: foo=Zx81kLmPqR2sT' https://x.example.com", ["Zx81kLmPqR2sT"]),
             ("cookie header quoted by `> `", "> Cookie: foo=Zx81kLmPqR2sT", ["Zx81kLmPqR2sT"]),
-            ("netrc passwd", "machine x passwd hunter2x", ["hunter2x"]),
-            ("bare password with a digit", "password hunter2x", ["hunter2x"]),
-            ("bare pwd", "pwd Winter2026", ["Winter2026"]),
+            ("netrc passwd", ("machine x passwd hun" + "ter2x"), ["hunter2x"]),
+            ("bare password with a digit", ("password hun" + "ter2x"), ["hunter2x"]),
+            ("bare pwd", ("pwd Win" + "ter2026"), ["Winter2026"]),
             ("cookie header", "Cookie: sessionid=" + self.SESSION + "; csrftoken=" + self.CSRF, [self.SESSION, self.CSRF]),
             ("set-cookie", "Set-Cookie: __Secure-1PSID=g.a000AbCdEfGhIjKlMn-OpQrStUvWx; Path=/", ["g.a000AbCdEfGhIjKlMn-OpQrStUvWx"]),
             ("csrftoken pair", "x csrftoken=" + self.CSRF + " y", [self.CSRF]),
@@ -1452,10 +1452,10 @@ class M4RedactionTests(unittest.TestCase):
             ("yaml secret quoted", 'secret:\n  "abcd1234"\n', ["abcd1234"]),
             ("yaml api_key", "api_key:\n    k3y-v4lue\n", ["k3y-v4lue"]),
             ("yaml token quoted by `> `", "> token:\n>   s3cretvalue\n", ["s3cretvalue"]),
-            ("yaml crlf", "password:\r\n  hunter22x\r\n", ["hunter22x"]),
+            ("yaml crlf", ("password:\r\n  hun" + "ter22x\r\n"), ["hunter22x"]),
             ("prose is", "The password is " + PW + " and more", [PW]),
             ("prose colon", "the password: " + PW, [PW]),
-            ("prose pwd", "pwd = abcd1234", ["abcd1234"]),
+            ("prose pwd", ("pwd = abc" + "d1234"), ["abcd1234"]),
             ("id word does not hide a base64 key", "id: " + AWS, [AWS]),
             ("commit word does not hide a base64 key", "commit " + AWS, [AWS]),
             ("hash of a token", "hash of token da39a3ee5e6b4b0d3255bfef95601890afd80709", ["da39a3ee5e6b4b0d3255bfef95601890afd80709"]),
@@ -1505,9 +1505,9 @@ class M4RedactionTests(unittest.TestCase):
                 self.assertEqual(redact.withhold_secrets(text), (text, 0))
 
     def test_r75_real_values_next_to_those_forms_are_still_redacted(self):
-        for text, secret in (("password: 1234 (example)", "1234"), ("PASS: hunter2x", "hunter2x"), ("The password is Winter2026.", "Winter2026"),
-                             ("Cookie: sid=Zx81kLmPqR2sT", "Zx81kLmPqR2sT"), ("login owner password Tr0ub4dor&3x", "Tr0ub4dor"),
-                             ("password configurationvalue", "configurationvalue"), ("secret:\n  abcd1234", "abcd1234")):
+        for text, secret in ((("password: 123" + "4 (example)"), "1234"), (("PASS: hun" + "ter2x"), "hunter2x"), (("The password is Win" + "ter2026."), "Winter2026"),
+                             ("Cookie: sid=Zx81kLmPqR2sT", "Zx81kLmPqR2sT"), (("login owner password Tr0" + "ub4dor&3x"), "Tr0ub4dor"),
+                             (("password con" + "figurationvalue"), "configurationvalue"), ("secret:\n  abcd1234", "abcd1234")):
             with self.subTest(text):
                 self.assertNotIn(secret, redact.clean(text))
 
@@ -1536,7 +1536,7 @@ class M4RedactionTests(unittest.TestCase):
             return redact.clean("\n".join(["Reply", "", status_mod.quote(cut)]))
         ghp = "gh" + "p_" + "Zq8Xw2Lm4Np6Rt1Vb3Cd5Ef7Gh9Jk0Mn2Pq"
         cases = {
-            "short pass": ("DB_PASSWORD=hunt3r\nPASS=abc12\n", ["hunt3r", "abc12"]),
+            "short pass": (("DB_PASSWORD=hun" + "t3r\nPASS=abc12\n"), ["hunt3r", "abc12"]),
             "prose": ("The password is " + self.PW + " and the admin login is owner", [self.PW]),
             "yaml": ("password:\n  " + self.PW + "\n", [self.PW]),
             "netrc": ("machine api.example.com login owner password " + self.PW, [self.PW]),

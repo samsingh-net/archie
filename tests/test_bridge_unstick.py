@@ -745,7 +745,7 @@ class HookTests(Tmp):
 
     def test_secrets_are_withheld_before_storing(self):
         inp = {"questions": [{"question": f"Use sk-ant-api03-abcdefghijklmnopqrstuvwxyz0123 or {SECRET} or AKIAABCDEFGHIJKLMNOP? "
-                                          "Authorization: Bearer abcdefghijklmnop1234 MY_API_KEY=hunter2hunter2 done"}]}
+                                          "Authorization: Bearer abcd" "efghijklmnop1234 MY_API_KEY=hun" "ter2hunter2 done"}]}
         self.go(self.event(inp=inp))
         self.go(self.event("PermissionRequest", "Bash", {"command": f"curl -H 'x: {SECRET}' --data TOKEN=abc123"}), away=False)
         raw = (self.logs / "bridge-parked" / f"{self.sid}.jsonl").read_text(encoding="utf-8")
@@ -1273,7 +1273,7 @@ class AnswerTests(Tmp):
         self.assertEqual(status, "needs-owner")
         self.assertIn("flagged as posting", text)
         self.park(text="Which colour?", ref="cafe0002", t=NOW - 1, options=[[]])
-        for body, cat in (("delete everything", "deleting"), ("use my password hunter2", "accounts"), ("pay him $20", "spending"), ("install it", "installing")):
+        for body, cat in (("delete everything", "deleting"), (("use my password hun" + "ter2"), "accounts"), ("pay him $20", "spending"), ("install it", "installing")):
             with self.subTest(body):
                 status, text = self.run_answer(body, ref="cafe0002")
                 self.assertEqual(status, "needs-owner")

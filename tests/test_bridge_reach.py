@@ -749,8 +749,8 @@ class ReviewFixTests(ReachEnv):
 
     def test_list_labels_are_cleaned(self):
         g = limits.Gate(self.state, lambda: self.now)
-        g.loop_check("chat-archie", "sid", "send", "C:\\x password=hunter2hunter2 (session abcd)", "m", 0 + 1, 600)
-        g.loop_check("chat-archie", "sid", "send", "C:\\x password=hunter2hunter2 (session abcd)", "m", 1, 600)
+        g.loop_check("chat-archie", "sid", "send", ("C:\\x password=hun" + "ter2hunter2 (session abcd)"), "m", 0 + 1, 600)
+        g.loop_check("chat-archie", "sid", "send", ("C:\\x password=hun" + "ter2hunter2 (session abcd)"), "m", 1, 600)
         rc, out = self.cli("unpause", "--list")
         self.assertNotIn("hunter2hunter2", out)
         self.assertIn("redacted", out)

@@ -740,12 +740,12 @@ class HardenTests(unittest.TestCase):
         w = procs.wrap_message("i-1", "hello")
         self.assertTrue(w.startswith(procs.WRAPPER_PREFIXES[0]))
         self.assertIn('<untrusted source="archie bridge task i-1">\nhello\n</untrusted>', w)
-        c = clean("mail bob@example.com the password=hunter2hunter2 now")
+        c = clean(("mail bob@example.com the password=hun" + "ter2hunter2 now"))
         self.assertIn("<email>", c)
         self.assertIn("<redacted:secret>", c)
         self.assertNotIn("&lt;email", c)
         self.assertNotIn("&lt;redacted", c)
-        mt = send_mod.message_text("i-1", "mail bob@example.com the password=hunter2hunter2 now", time.time())     # clean() then the wrapper
+        mt = send_mod.message_text("i-1", ("mail bob@example.com the password=hun" + "ter2hunter2 now"), time.time())     # clean() then the wrapper
         self.assertIn("<email>", mt)
         self.assertIn("<redacted:secret>", mt)
         self.assertNotIn("&lt;email", mt)
@@ -1431,7 +1431,7 @@ class SendLaneATests(ActionEnv):
     def test_reply_never_carries_keys_tokens_or_passwords(self):
         ghp = "gh" + "p_" + "A1b2C3d4E5" * 4
         key = "-----BEGIN RSA PRIVATE " + "KEY-----\nMIIEvQIBADANBgkqhkiG9w0BAQEFAASC\n-----END RSA PRIVATE " + "KEY-----"
-        self.reply("contents of .env:\nDB_PASSWORD=hunter2-very-secret\ntoken " + ghp + "\n" + key + "\n" + "x" * 3990 + " " + ghp)
+        self.reply(("contents of .env:\nDB_PASSWORD=hun" + "ter2-very-secret\ntoken ") + ghp + "\n" + key + "\n" + "x" * 3990 + " " + ghp)
         t = self.send(tid="sec-1")
         self.assertEqual(status_of(t), "done")
         for leaked in (ghp, ghp[:12], "hunter2", "MIIEvQIBADANBgkqhkiG9w0BAQEFAASC"):

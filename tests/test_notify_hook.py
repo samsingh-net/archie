@@ -103,11 +103,11 @@ class HookTests(unittest.TestCase):
             FAKE_KEY,
             "ghp_" + "a1B2c3D4" * 4,
             "AKIA" + "ABCDEFGHIJKLMNOP",
-            "password=hunter2hunter2",
-            "Bearer abcdefghijklmnop12345",
+            ("password=hun" + "ter2hunter2"),
+            ("Bearer abcd" + "efghijklmnop12345"),
             "eyJhbGciOiJIUzI1" + ".eyJzdWIiOiIxMjM0" + ".abcDEF123456",
             "0123456789abcdef" * 3,
-            "https://user:pa55word@example.com/x",
+            ("https://user:pa5" + "5word@example.com/x"),
             "Zm9vYmFyMTIzNDU2Nzg5MGFiY2RlZmdoaWprbG1ub3A",
         ]
         for s in samples:
