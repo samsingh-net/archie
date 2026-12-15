@@ -104,7 +104,7 @@ class HookTests(unittest.TestCase):
             "ghp_" + "a1B2c3D4" * 4,
             "AKIA" + "ABCDEFGHIJKLMNOP",
             ("password=hun" + "ter2hunter2"),
-            "Bearer abcdefghijklmnop12345",
+            ("Bearer abcd" + "efghijklmnop12345"),
             "eyJhbGciOiJIUzI1" + ".eyJzdWIiOiIxMjM0" + ".abcDEF123456",
             "0123456789abcdef" * 3,
             ("https://user:pa5" + "5word@example.com/x"),

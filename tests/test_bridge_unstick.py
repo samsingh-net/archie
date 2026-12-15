@@ -745,7 +745,7 @@ class HookTests(Tmp):
 
     def test_secrets_are_withheld_before_storing(self):
         inp = {"questions": [{"question": f"Use sk-ant-api03-abcdefghijklmnopqrstuvwxyz0123 or {SECRET} or AKIAABCDEFGHIJKLMNOP? "
-                                          "Authorization: Bearer abcdefghijklmnop1234 MY_API_KEY=hunter2hunter2 done"}]}
+                                          "Authorization: Bearer abcd" "efghijklmnop1234 MY_API_KEY=hun" "ter2hunter2 done"}]}
         self.go(self.event(inp=inp))
         self.go(self.event("PermissionRequest", "Bash", {"command": f"curl -H 'x: {SECRET}' --data TOKEN=abc123"}), away=False)
         raw = (self.logs / "bridge-parked" / f"{self.sid}.jsonl").read_text(encoding="utf-8")
