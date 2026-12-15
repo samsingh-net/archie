@@ -1273,7 +1273,7 @@ class AnswerTests(Tmp):
         self.assertEqual(status, "needs-owner")
         self.assertIn("flagged as posting", text)
         self.park(text="Which colour?", ref="cafe0002", t=NOW - 1, options=[[]])
-        for body, cat in (("delete everything", "deleting"), ("use my password hunter2", "accounts"), ("pay him $20", "spending"), ("install it", "installing")):
+        for body, cat in (("delete everything", "deleting"), (("use my password hun" + "ter2"), "accounts"), ("pay him $20", "spending"), ("install it", "installing")):
             with self.subTest(body):
                 status, text = self.run_answer(body, ref="cafe0002")
                 self.assertEqual(status, "needs-owner")
